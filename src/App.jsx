@@ -523,7 +523,7 @@ function App() {
                       <div style={{ color: '#fff', fontWeight: '600', marginBottom: '4px' }}>Clone & build your backend API</div>
                       <div style={{ color: 'var(--text-muted)', fontSize: '14px' }}>We've created a HuggingFace template. Deploy your voice analysis model here:</div>
                       <pre style={{ background: 'rgba(0,0,0,0.3)', padding: '10px 14px', borderRadius: '8px', fontSize: '12px', color: '#c4b5fd', marginTop: '8px', overflow: 'auto', whiteSpace: 'pre-wrap' }}>{`# 1. Clone your private space
-git clone https://You-Heng-audio-space-token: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@huggingface.co/spaces/Rlong30/welcome-demo-api
+git clone https://You-Heng-audio-space-token:\${import.meta.env.VITE_HF_TOKEN}@huggingface.co/spaces/Rlong30/welcome-demo-api
 cd welcome-demo-api
 
 # 2. Add your code and commit

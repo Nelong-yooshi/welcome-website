@@ -58,7 +58,7 @@ export default function DemoPage() {
       const res = await fetch(`${HF_SPACE_URL}/process`, { 
         method: 'POST', 
         headers: {
-          'Authorization': 'Bearer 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'
+          'Authorization': `Bearer ${import.meta.env.VITE_HF_TOKEN}`
         },
         body: form 
       });
