@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="visorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Bounce whole character -->
+  <g filter="url(#glow)">
+    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-6; 0,0; 0,-3; 0,0" dur="0.7s" repeatCount="indefinite"/>
+
+    <!-- Shadow on ground -->
+    <ellipse cx="100" cy="188" rx="28" ry="5" fill="rgba(59,130,246,0.15)">
+      <animate attributeName="rx" values="28;24;28;26;28" dur="0.7s" repeatCount="indefinite"/>
+    </ellipse>
+
+    <!-- Left Leg -->
+    <g>
+      <rect x="78" y="142" width="14" height="30" rx="7" fill="url(#bodyGrad)" stroke="#fff" stroke-width="1.5" opacity="0.9">
+        <animateTransform attributeName="transform" type="rotate" values="-15,85,142; 15,85,142; -15,85,142" dur="0.5s" repeatCount="indefinite"/>
+      </rect>
+      <!-- Left Foot -->
+      <ellipse cx="82" cy="175" rx="12" ry="6" fill="#4f46e5" stroke="#fff" stroke-width="1">
+        <animateTransform attributeName="transform" type="rotate" values="-15,85,142; 15,85,142; -15,85,142" dur="0.5s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+
+    <!-- Right Leg -->
+    <g>
+      <rect x="108" y="142" width="14" height="30" rx="7" fill="url(#bodyGrad)" stroke="#fff" stroke-width="1.5" opacity="0.9">
+        <animateTransform attributeName="transform" type="rotate" values="15,115,142; -15,115,142; 15,115,142" dur="0.5s" repeatCount="indefinite"/>
+      </rect>
+      <!-- Right Foot -->
+      <ellipse cx="118" cy="175" rx="12" ry="6" fill="#4f46e5" stroke="#fff" stroke-width="1">
+        <animateTransform attributeName="transform" type="rotate" values="15,115,142; -15,115,142; 15,115,142" dur="0.5s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+
+    <!-- Body -->
+    <rect x="72" y="82" width="56" height="65" rx="18" fill="url(#bodyGrad)" stroke="#fff" stroke-width="2"/>
+    <!-- Chest light -->
+    <circle cx="100" cy="112" r="5" fill="#60a5fa" opacity="0.9">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="1.5s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="4;6;4" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Left Arm -->
+    <g>
+      <rect x="52" y="88" width="12" height="36" rx="6" fill="url(#bodyGrad)" stroke="#fff" stroke-width="1.5">
+        <animateTransform attributeName="transform" type="rotate" values="20,58,88; -30,58,88; 20,58,88" dur="0.5s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <!-- Right Arm -->
+    <g>
+      <rect x="136" y="88" width="12" height="36" rx="6" fill="url(#bodyGrad)" stroke="#fff" stroke-width="1.5">
+        <animateTransform attributeName="transform" type="rotate" values="-30,142,88; 20,142,88; -30,142,88" dur="0.5s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <!-- Head / Helmet -->
+    <circle cx="100" cy="55" r="32" fill="#1e1b4b" stroke="#fff" stroke-width="2.5"/>
+    <!-- Helmet reflection line -->
+    <path d="M76 42 Q100 30 124 42" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+
+    <!-- Visor -->
+    <rect x="80" y="42" width="40" height="22" rx="10" fill="url(#visorGrad)" stroke="#fff" stroke-width="1.5" opacity="0.85"/>
+
+    <!-- Eyes behind visor -->
+    <circle cx="92" cy="53" r="3.5" fill="#fff">
+      <animate attributeName="cy" values="53;52;53" dur="0.7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="108" cy="53" r="3.5" fill="#fff">
+      <animate attributeName="cy" values="53;52;53" dur="0.7s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Pupils -->
+    <circle cx="93" cy="53" r="1.5" fill="#1e1b4b">
+      <animate attributeName="cy" values="53;52;53" dur="0.7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="109" cy="53" r="1.5" fill="#1e1b4b">
+      <animate attributeName="cy" values="53;52;53" dur="0.7s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Smile -->
+    <path d="M94 60 Q100 66 106 60" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round">
+      <animate attributeName="d" values="M94 60 Q100 66 106 60; M94 59 Q100 67 106 59; M94 60 Q100 66 106 60" dur="1s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Antenna -->
+    <line x1="100" y1="23" x2="100" y2="10" stroke="#fff" stroke-width="2">
+      <animateTransform attributeName="transform" type="rotate" values="-8,100,23; 8,100,23; -8,100,23" dur="0.7s" repeatCount="indefinite"/>
+    </line>
+    <circle cx="100" cy="8" r="4" fill="#60a5fa" stroke="#fff" stroke-width="1.5">
+      <animateTransform attributeName="transform" type="rotate" values="-8,100,23; 8,100,23; -8,100,23" dur="0.7s" repeatCount="indefinite"/>
+      <animate attributeName="fill" values="#60a5fa;#a78bfa;#60a5fa" dur="1.2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>
